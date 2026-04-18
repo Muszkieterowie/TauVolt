@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace
+    command: sh -lc "npm install && npm run dev"
+    ports:
+      - "3000:3000"
+      - "3210:3210"
+      - "3211:3211"
+      - "6790:6790"
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/workspace
+      - tauvolt_node_modules:/workspace/node_modules
+    stdin_open: true
+    tty: true
+
+volumes:
+  tauvolt_node_modules:
